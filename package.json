@@ -2,8 +2,9 @@
   "name": "pipe-explorer",
   "displayName": "Pipe Explorer",
   "description": "Manage remote compute/service pipes from VS Code (Slurm Jupyter, TensorFlow streams, and custom services).",
-  "version": "0.0.1",
-  "publisher": "AbhineetPandey003",
+  "icon": "media/icon.png",
+  "version": "0.0.2",
+  "publisher": "abhineet-pandey",
   "author": "Abhineet Pandey <abhineet.pandey89@gmail.com> (https://github.com/abhineet-pandey)",
   "license": "MIT",
   "repository": {

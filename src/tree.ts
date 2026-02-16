@@ -140,7 +140,7 @@ export class PipeTreeDataProvider implements vscode.TreeDataProvider<PipeNode> {
           new PipeActionItem("Close Pipe", "pipeManager.closePipe", "close"),
           new PipeActionItem("Import Pipe Config", "pipeManager.importPipes", "import"),
           new PipeActionItem("Export Pipe Config", "pipeManager.exportPipes", "export"),
-          new PipeActionItem("Refresh Pipeline", "pipeManager.refresh", "refresh")
+          new PipeActionItem("Refresh", "pipeManager.refresh", "refresh")
         ];
       }
 

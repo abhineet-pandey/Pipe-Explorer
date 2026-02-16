@@ -38,7 +38,7 @@ npm run compile
 ### Pipe shows running after command ended
 - Close the corresponding pipe terminal.
 - Use `Close Pipe` from the pipe row or options section.
-- Press `Refresh Pipeline`.
+- Press `Refresh`.
 
 ### SSH hosts not listed
 - Ensure `~/.ssh/config` exists and contains `Host` aliases.
