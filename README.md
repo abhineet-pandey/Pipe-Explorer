@@ -6,6 +6,9 @@ GitHub: abhineet-pandey
 
 Pipe Explorer is a VS Code extension for managing long-running compute/service pipes from a single sidebar (Slurm + Jupyter, TensorFlow services, and custom commands).
 
+## Preview
+![Pipe Explorer demo](media/demo_img_1.png)
+
 ## Features
 - Tree UI with clear sections:
   - `Options`
@@ -60,7 +63,7 @@ ssh -N -L <localPort>:<slurmNodeHost>:<remotePort> <sshHost>
 
 Example:
 ```bash
-ssh -N -L 8888:dgx01:8888 slurngpuserver
+ssh -N -L 8888:dgx01:8888 slurmgpuserver
 ```
 
 ## Security
