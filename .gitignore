@@ -1,0 +1,8 @@
+# Developed by Abhineet Pandey
+# Email: abhineet.pandey89@gmail.com
+# GitHub: abhineet-pandey
+
+node_modules/
+out/
+.vscode-test/
+*.vsix

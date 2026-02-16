@@ -1,0 +1,151 @@
+{
+  "name": "pipe-explorer",
+  "displayName": "Pipe Explorer",
+  "description": "Manage remote compute/service pipes from VS Code (Slurm Jupyter, TensorFlow streams, and custom services).",
+  "version": "0.0.1",
+  "publisher": "AbhineetPandey003",
+  "author": "Abhineet Pandey <abhineet.pandey89@gmail.com> (https://github.com/abhineet-pandey)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abhineet-pandey/Pipe-Explorer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abhineet-pandey/Pipe-Explorer/issues"
+  },
+  "homepage": "https://github.com/abhineet-pandey/Pipe-Explorer#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "pipe",
+    "ssh",
+    "slurm",
+    "jupyter",
+    "tunnel",
+    "remote"
+  ],
+  "activationEvents": [
+    "onView:pipeManager.pipes",
+    "onCommand:pipeManager.addPipe",
+    "onCommand:pipeManager.startPipe",
+    "onCommand:pipeManager.closePipe",
+    "onCommand:pipeManager.stopPipe",
+    "onCommand:pipeManager.removePipe",
+    "onCommand:pipeManager.refresh",
+    "onCommand:pipeManager.setPipeSecret",
+    "onCommand:pipeManager.exportPipes",
+    "onCommand:pipeManager.importPipes"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pipeManager",
+          "title": "Pipes",
+          "icon": "media/pipes.svg"
+        }
+      ]
+    },
+    "views": {
+      "pipeManager": [
+        {
+          "id": "pipeManager.pipes",
+          "name": "Pipe Explorer"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "pipeManager.addPipe",
+        "title": "Pipe Explorer: Add Pipe"
+      },
+      {
+        "command": "pipeManager.startPipe",
+        "title": "Pipe Explorer: Start Pipe"
+      },
+      {
+        "command": "pipeManager.closePipe",
+        "title": "Pipe Explorer: Close Pipe"
+      },
+      {
+        "command": "pipeManager.stopPipe",
+        "title": "Pipe Explorer: Stop Pipe"
+      },
+      {
+        "command": "pipeManager.removePipe",
+        "title": "Pipe Explorer: Remove Pipe"
+      },
+      {
+        "command": "pipeManager.setPipeSecret",
+        "title": "Pipe Explorer: Set Pipe Secret"
+      },
+      {
+        "command": "pipeManager.exportPipes",
+        "title": "Pipe Explorer: Export Pipes"
+      },
+      {
+        "command": "pipeManager.importPipes",
+        "title": "Pipe Explorer: Import Pipes"
+      },
+      {
+        "command": "pipeManager.refresh",
+        "title": "Pipe Explorer: Refresh"
+      }
+    ],
+    "menus": {
+      "view/title": [],
+      "view/item/context": [
+        {
+          "command": "pipeManager.startPipe",
+          "when": "view == pipeManager.pipes && viewItem == pipeItem",
+          "group": "inline@1"
+        },
+        {
+          "command": "pipeManager.closePipe",
+          "when": "view == pipeManager.pipes && viewItem == pipeItem",
+          "group": "inline@2"
+        },
+        {
+          "command": "pipeManager.setPipeSecret",
+          "when": "view == pipeManager.pipes && viewItem == pipeItem",
+          "group": "inline@3"
+        },
+        {
+          "command": "pipeManager.removePipe",
+          "when": "view == pipeManager.pipes && viewItem == pipeItem",
+          "group": "inline@4"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Pipe Explorer",
+      "properties": {
+        "pipeManager.defaultSshHost": {
+          "type": "string",
+          "default": "",
+          "description": "Default SSH host used when creating new pipes."
+        },
+        "pipeManager.sshConfigPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional SSH config path. If empty, Pipe Explorer uses ~/.ssh/config."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.2"
+  }
+}
